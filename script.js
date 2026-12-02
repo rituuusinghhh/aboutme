@@ -149,15 +149,6 @@
       setM("name", "twitter:description", seo.description);
     }
     var b = S.brand || {};
-    setM("property", "og:site_name", b.name || "");
-    // structured data for search engines
-    var ld = {
-      "@context": "https://schema.org", "@type": "Person", name: b.name || "",
-      jobTitle: (b.roles || []).join(", "),
-      sameAs: (C.links || []).filter(function (l) { return !isPh(l.url); }).map(function (l) { return l.url; })
-    };
-    var el = $("#jsonld");
-    if (el) el.textContent = JSON.stringify(ld);
     // accent colour
     if (ST.accentColor) document.documentElement.style.setProperty("--accent", ST.accentColor);
   }
@@ -171,7 +162,7 @@
     var parts = String(b.name || "").trim().split(/\s+/);
     var first = parts.shift() || "";
     var rest = parts.join(" ");
-    $("#heroName").innerHTML = esc(first) + (rest ? '<br><span class="grad-text">' + esc(rest) + "</span>" : "");
+    $("#heroName").innerHTML = esc(first) + (rest ? ' <br><span class="grad-text">' + esc(rest) + "</span>" : "");
     $("#logoMark").textContent = b.logoText || "";
     $("#logoName").textContent = b.name || "";
 
@@ -184,7 +175,7 @@
     if (btn.work) $("#btnWork").textContent = btn.work;
     if (btn.contact) $("#btnContact").textContent = btn.contact;
 
-    $("#heroPhotoWrap").innerHTML = img(b.photo, (b.name || "") + " — profile photograph", "", PH_PROFILE, true);
+    $("#heroPhotoWrap").innerHTML = img(b.photo, b.photoAlt || ((b.name || "") + " — profile photograph"), "", PH_PROFILE, true);
 
     $("#heroChips").innerHTML = (b.heroChips || []).slice(0, 3).map(function (c, i) {
       return '<div class="chip chip--' + (i + 1) + ' glass">' + icon(c.icon, "chip__icon") + "<div><b>" + t(c.label) + "</b><small>" + t(c.sub) + "</small></div></div>";
@@ -231,7 +222,7 @@
 
     $("#about .container").innerHTML = head("about") +
       '<div class="about">' +
-        '<figure class="about__photo reveal">' + img(photo, S.brand.name, "", PH_PROFILE) +
+        '<figure class="about__photo reveal">' + img(photo, a.photoAlt || S.brand.name, "", PH_PROFILE) +
           (a.photoCaption ? '<figcaption class="glass">' + t(a.photoCaption) + "</figcaption>" : "") + "</figure>" +
         '<div class="about__body reveal">' +
           (a.lead ? '<p class="lead">' + t(a.lead) + "</p>" : "") + paras(a.paragraphs) +
@@ -323,13 +314,14 @@
   }
 
   var galleryItems = [];
+  function galleryAlt(g) { return g.alt || ((S.brand.name || "") + " – " + (g.caption || "photo")); }
   function renderGallery() {
     galleryItems = S.gallery || [];
     var cats = [];
     galleryItems.forEach(function (g) { if (g.category && cats.indexOf(g.category) < 0) cats.push(g.category); });
     var html = galleryItems.map(function (g, i) {
       return '<button type="button" class="g-item reveal" data-cat="' + esc(slug(g.category)) + '" data-i="' + i + '" aria-label="Open photo: ' + esc(g.caption || ("Photo " + (i + 1))) + '"' + d(i) + ">" +
-        img(g.src, g.caption, "", PH_IMAGE) +
+        img(g.src, galleryAlt(g), "", PH_IMAGE) +
         '<span class="g-cap"><b>' + t(g.caption) + "</b>" + (g.category ? "<em>" + t(g.category) + "</em>" : "") + "</span></button>";
     }).join("");
     var root = $("#gallery .container");
@@ -425,9 +417,12 @@
     var socials = (C.links || []).map(function (l) {
       return '<a class="icon-btn" ' + linkAttrs(l.url) + ' aria-label="' + esc(l.name) + '">' + icon(l.icon) + "</a>";
     }).join("");
+    var nav = (F.links || []).map(function (l) { return '<a href="' + esc(l.href) + '">' + t(l.label) + "</a>"; }).join("");
     $("#footer .container").innerHTML =
       '<div class="footer__top"><div><a class="logo" href="#home"><b>' + esc(b.logoText || "") + "</b><span>" + esc(b.name) + "</span></a>" +
-      '<p class="footer__tag">' + t(F.tagline || b.tagline) + '</p></div><div class="footer__social">' + socials + "</div></div>" +
+      '<p class="footer__tag">' + t(F.tagline || b.tagline) + "</p>" + (F.line ? '<p class="footer__id">' + t(F.line) + "</p>" : "") +
+      '</div><div class="footer__social">' + socials + "</div></div>" +
+      (nav ? '<nav class="footer__nav" aria-label="Footer">' + nav + "</nav>" : "") +
       '<div class="footer__bottom"><span>© <span id="year">' + new Date().getFullYear() + "</span> " + esc(b.name) + ". " + t(F.note || "") + "</span>" +
       '<a href="#home">Back to top ↑</a></div>';
   }
@@ -452,6 +447,10 @@
       if (sec.hidden) return;
       sec.classList.toggle("section--alt", n % 2 === 1); n++;
     });
+    $$("#footer .footer__nav a").forEach(function (a) {
+      var id = (a.getAttribute("href") || "").slice(1), sec = document.getElementById(id);
+      if (sec && sec.hidden) a.hidden = true;
+    });
     if (empty.projects) $("#btnWork").setAttribute("href", "#skills");
   }
 
@@ -474,7 +473,7 @@
     var im = $("#lbImg");
     im.setAttribute("data-fallback", PH_IMAGE);
     im.src = g.src || PH_IMAGE;
-    im.alt = g.caption || "";
+    im.alt = galleryAlt(g);
     $("#lbCap").innerHTML = t(g.caption || "");
     $("#lbCount").textContent = (lb.i + 1) + " / " + lb.list.length;
     var multi = lb.list.length > 1;
