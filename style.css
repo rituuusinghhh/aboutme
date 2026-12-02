@@ -387,3 +387,12 @@ a.venture:hover { transform: translateY(-4px); background: var(--glass-hover); }
 /* skill tags */
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .tags li { padding: 5px 12px; border-radius: 999px; font-size: .8rem; line-height: 1.4; border: 1px solid var(--line); background: color-mix(in srgb, var(--accent) 8%, transparent); color: var(--text); }
+
+/* keep faces well framed when photos are cropped */
+.photo-arch img { object-position: 50% 25%; }
+.about__photo img { object-position: 50% 30%; }
+
+/* footer identity + links */
+.footer__id { color: var(--muted); font-size: .92rem; margin: 6px 0 0; }
+.footer__nav { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 22px 0; border-bottom: 1px solid var(--line); font-size: .92rem; color: var(--muted); }
+.footer__nav a:hover { color: var(--accent-ink); }
