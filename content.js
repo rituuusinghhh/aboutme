@@ -38,8 +38,8 @@ window.SITE = {
      SEARCH ENGINE / SHARING INFORMATION (SEO)
      ------------------------------------------------------------------ */
   seo: {
-    title: "Rituraj Singh — Content Creator, Creative Designer, Educator & Entrepreneur",
-    description: "Rituraj Singh — content creator, creative designer, educator and entrepreneur from Surat, Gujarat. Graphic design, accounting software, digital marketing, AI-powered content and practical teaching."
+    title: "Rituraj Singh – Official Website & Portfolio | RITUUUSINGHHH",
+    description: "Official website & portfolio of Rituraj Singh (RITUUUSINGHHH) — content creator, graphic designer and educator from Bihar. Explore my journey, skills and work."
   },
 
   /* ------------------------------------------------------------------
@@ -51,7 +51,7 @@ window.SITE = {
     badge: "Exploring Ideas. Creating Possibilities",
     roles: ["Content Creator", "Creative Designer", "Educator", "Entrepreneur"],   // animated typing text
     tagline: "Learn Continuously. Create Fearlessly. Grow Professionally.",   // <- your personal tagline
-    intro: "From Bihar, based in Surat, Gujarat — a technology enthusiast and creative thinker working across graphic design, accounting, digital marketing and AI-powered content creation. Associated with VIJAY SHREE POP & PVC and A.S. Computer & Coaching Classes.",
+    intro: "Content creator, graphic designer and educator from Bihar, based in Surat, Gujarat — also known online as RITUUUSINGHHH. Working across graphic design, accounting, digital marketing and AI-powered content creation, and associated with VIJAY SHREE POP & PVC and A.S. Computer & Coaching Classes.",
     buttons: {
       journey: "Explore My Journey",
       work: "View My Skills",
@@ -60,6 +60,7 @@ window.SITE = {
     // PROFILE PHOTO: upload a photo named  profile.jpg  into assets/images/  and it appears automatically.
     // (Using a different file name or type, e.g. .png / .webp? Change the name here.)
     photo: "assets/images/profile.jpg.jpeg",
+    photoAlt: "Rituraj Singh (RITUUUSINGHHH) – content creator, graphic designer and educator",
     // Small floating cards next to your photo (max 3). Icons: pen-tool, video, book-open, briefcase, camera, layers, star, award, zap, users
     heroChips: [
       { icon: "cpu",       label: "Technology",       sub: "AI & digital tools" },
@@ -74,14 +75,14 @@ window.SITE = {
      SECTION HEADINGS (small label, big title, short intro under it)
      ------------------------------------------------------------------ */
   sections: {
-    about:        { eyebrow: "About Me",                   title: "Creativity, education and enterprise — one story.", intro: "" },
-    journey:      { eyebrow: "My Journey",                 title: "The path so far",                                   intro: "My education and professional experience — tap “More” on a card for details." },
-    skills:       { eyebrow: "My Skills",                  title: "What I bring to every project",                     intro: "Software, design, marketing, teaching and languages — a practical, multi-skilled toolkit." },
+    about:        { eyebrow: "About Me",                   title: "About Rituraj Singh", intro: "" },
+    journey:      { eyebrow: "My Journey",                 title: "The journey of Rituraj Singh",                                   intro: "My education and professional experience — tap “More” on a card for details." },
+    skills:       { eyebrow: "My Skills",                  title: "What I bring to every project",                     intro: "Rituraj Singh works across graphic design, accounting software, digital marketing and teaching — a practical, multi-skilled toolkit." },
     projects:     { eyebrow: "My Projects",                title: "Selected work",                                     intro: "A look at the creative, business and educational projects I've worked on." },
     gallery:      { eyebrow: "Photo Gallery",              title: "Moments & frames",                                  intro: "Tap any photo to view it full-size." },
     achievements: { eyebrow: "Experience & Achievements",  title: "Milestones that matter",                            intro: "" },
     interests:    { eyebrow: "My Interests",               title: "What drives me",                                    intro: "" },
-    contact:      { eyebrow: "Contact",                    title: "Let's create something together",                   intro: "" }
+    contact:      { eyebrow: "Contact",                    title: "Connect with Rituraj Singh",                   intro: "" }
   },
 
   /* ------------------------------------------------------------------
@@ -90,9 +91,13 @@ window.SITE = {
   about: {
     photo: "assets/images/about.jpg.jpeg",   // leave empty to reuse your profile photo, or give another one, e.g. "assets/images/about.jpg"
     photoCaption: "Rituraj Singh",
-    lead: "I'm Rituraj Singh, originally from Bihar and currently based in Surat, Gujarat.",
+    photoAlt: "Rituraj Singh, content creator, graphic designer and educator from Bihar and Surat",
+    lead: "Welcome to the official website of Rituraj Singh, also known online as rituraj._.singhhh",
     paragraphs: [
-      "A technology enthusiast and creative thinker, I have explored diverse fields including graphic design, accounting, digital marketing, and AI-powered content creation.",
+      "I am a Content Creator, Creative Designer and Educator interested in graphic design, technology, accounting, education and creative projects.",
+      "This is my personal portfolio where you can explore my journey, skills, creative work, professional experience and projects.",
+      "Explore the world of RITUUUSINGHHH – Exploring Ideas. Creating Possibilities.",
+      "I'm Rituraj Singh, originally from Bihar and currently based in Surat, Gujarat. A technology enthusiast and creative thinker, I have explored diverse fields including graphic design, accounting, digital marketing, and AI-powered content creation.",
       "With hands-on industry experience and a passion for continuous learning, I also have approximately one year of teaching experience at A.S. Computer & Coaching Classes, where I train students in accounting, computer applications, and creative software.",
       "I believe in practical learning, helping students understand concepts from the basics, solve real-world problems, and develop professional skills through hands-on practice.",
       "My philosophy: Learn Continuously. Create Fearlessly. Grow Professionally."
@@ -273,6 +278,14 @@ window.SITE = {
      ------------------------------------------------------------------ */
   footer: {
     tagline: "Learn Continuously. Create Fearlessly. Grow Professionally.",
-    note: "All rights reserved."
+    line: "Rituraj Singh (RITUUUSINGHHH) — personal website and portfolio.",
+    note: "All rights reserved.",
+    links: [
+      { label: "About Rituraj Singh",   href: "#about" },
+      { label: "Journey & Experience",  href: "#journey" },
+      { label: "Skills & Expertise",    href: "#skills" },
+      { label: "Photo Gallery",         href: "#gallery" },
+      { label: "Contact Rituraj Singh", href: "#contact" }
+    ]
   }
 };
